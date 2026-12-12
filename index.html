@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>GRAFIT Motorworks — автосервис в Алматы: диагностика и ремонт</title>
+    <meta name="description" content="Компьютерная диагностика, ремонт двигателя, ходовой и тормозов, ТО. Прозрачные цены, согласование работ до начала ремонта, запись онлайн и в WhatsApp." />
+    <meta name="theme-color" content="#0c0d0f" />
+    <link rel="canonical" href="https://grafit-motorworks.example/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- Предзагрузка фото первого экрана — только для главной страницы -->
+    <script>
+      if (location.pathname === '/') {
+        for (const [w, m] of [[960, '(max-width: 960px)'], [1280, '(min-width: 961px)']]) {
+          const l = document.createElement('link')
+          Object.assign(l, { rel: 'preload', as: 'image', href: '/assets/img/photo-f188690231-' + w + '.jpg', media: m, fetchPriority: 'high' })
+          document.head.appendChild(l)
+        }
+      }
+    </script>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GRAFIT Motorworks" />
+    <meta property="og:title" content="GRAFIT Motorworks — автосервис в Алматы" />
+    <meta property="og:description" content="Точная диагностика, профессиональный ремонт и прозрачные цены." />
+    <meta property="og:image" content="/assets/img/photo-f188690231-1280.jpg" />
+    <meta property="og:locale" content="ru_KZ" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Schema.org: values are demo placeholders, edit together with src/config/company.ts -->
+    <script type="application/ld+json" id="ld-business">
+      {
+        "@context": "https://schema.org",
+        "@type": ["AutoRepair", "LocalBusiness"],
+        "name": "GRAFIT Motorworks",
+        "url": "https://grafit-motorworks.example/",
+        "image": "https://grafit-motorworks.example/assets/img/photo-f188690231-1280.jpg",
+        "priceRange": "₸₸",
+        "currenciesAccepted": "KZT",
+        "address": { "@type": "PostalAddress", "addressLocality": "Алматы", "addressCountry": "KZ" },
+        "openingHoursSpecification": [
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "09:00", "closes": "20:00" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "10:00", "closes": "18:00" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Для работы сайта включите JavaScript. Связаться с сервисом можно по телефону или в WhatsApp, указанным в контактах.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
