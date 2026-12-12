@@ -97,8 +97,14 @@ export const company = {
     /** GA4, например 'G-XXXXXXX' (если без GTM). */
     ga4Id: '',
     /** Серверный приёмник заявок (POST JSON). Пусто — заявка уходит только через WhatsApp. */
-    bookingEndpoint: (import.meta.env.VITE_BOOKING_ENDPOINT as string | undefined) ?? '',
+    bookingEndpoint: safeEndpoint(import.meta.env.VITE_BOOKING_ENDPOINT as string | undefined),
   },
+}
+
+/** Принимаем только https:// или путь на своём домене: заявки с персональными данными не уходят по http */
+function safeEndpoint(url: string | undefined): string {
+  const u = (url ?? '').trim()
+  return /^https:\/\//i.test(u) || /^\/(?!\/)/.test(u) ? u : ''
 }
 
 export const isPhoneConfigured = () => company.phone.replace(/\D/g, '').length >= 11

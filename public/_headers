@@ -1,0 +1,15 @@
+# Заголовки безопасности для Netlify / Cloudflare Pages (копируется в dist/ при сборке).
+# Для Vercel те же значения лежат в vercel.json — меняйте оба файла вместе.
+# sha256 в script-src — хеш встроенного скрипта предзагрузки в index.html: изменили скрипт — пересчитайте хеш.
+# Подключили VITE_BOOKING_ENDPOINT на другом домене — добавьте его в connect-src.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-aI7iQWxAxYALEamOGJChboNvtz3Lbnz+ZFRi4DzDORA=' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self' data:; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

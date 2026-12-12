@@ -24,7 +24,7 @@ export function openWhatsApp(message: string, source: string) {
   track('whatsapp_click', { source })
   const link = waLink(message)
   if (link) {
-    window.open(link, '_blank', 'noopener')
+    window.open(link, '_blank', 'noopener,noreferrer')
     return
   }
   waDialogStore.set({ open: true, message, kind: 'wa' })

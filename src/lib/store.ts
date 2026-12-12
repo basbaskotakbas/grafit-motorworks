@@ -6,7 +6,9 @@ export function createStore<T>(key: string, initial: T) {
   let state: T = initial
   try {
     const raw = key ? localStorage.getItem(key) : null
-    if (raw) state = { ...initial, ...JSON.parse(raw) }
+    const parsed: unknown = raw ? JSON.parse(raw) : null
+    // берём только обычный объект: строка, массив или null из подменённого хранилища игнорируются
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) state = { ...initial, ...(parsed as Partial<T>) }
   } catch {
     /* corrupted or unavailable storage: start clean */
   }

@@ -96,12 +96,14 @@ export default function Booking() {
       if (!v.year) e.year = req
       if (!isValidVin(v.vin)) e.vin = tx('Проверьте VIN', 'VIN тексеріңіз', 'Check the VIN')
     }
-    if (s === 1 && !f.service) e.service = tx('Выберите услугу или «Не знаю, нужна диагностика»', 'Қызметті немесе «Білмеймін, диагностика керек» таңдаңыз', 'Pick a service or “Not sure, I need diagnostics”')
+    if (s === 1 && !(f.service === 'unknown' || serviceBySlug(f.service))) e.service = tx('Выберите услугу или «Не знаю, нужна диагностика»', 'Қызметті немесе «Білмеймін, диагностика керек» таңдаңыз', 'Pick a service or “Not sure, I need diagnostics”')
     if (s === 2 && f.problem.trim().length < 5) e.problem = tx('Опишите проблему хотя бы парой слов', 'Мәселені кем дегенде бірнеше сөзбен сипаттаңыз', 'Describe the problem in a few words')
     if (s === 3) {
       if (!f.date) e.date = req
+      else if (f.date < minDate || f.date > maxDate) e.date = tx('Выберите дату в пределах двух месяцев', 'Екі ай ішіндегі күнді таңдаңыз', 'Pick a date within the next two months')
       else if (!slotsFor(f.date).length) e.date = tx('В этот день сервис не работает', 'Бұл күні сервис жұмыс істемейді', 'The service is closed that day')
       if (!f.time) e.time = req
+      else if (!slotsFor(f.date).includes(f.time)) e.time = tx('Выберите время из списка', 'Тізімнен уақытты таңдаңыз', 'Choose a time from the list')
     }
     if (s === 4) {
       if (f.name.trim().length < 2) e.name = tx('Укажите имя', 'Атыңызды көрсетіңіз', 'Enter your name')
@@ -133,8 +135,14 @@ export default function Booking() {
 
   async function submit(e: FormEvent) {
     e.preventDefault()
-    if (!validate(5)) return
     if (f.website) return // honeypot: бот заполнил скрытое поле
+    // Проверяем все шаги, а не только последний: данные могли измениться после возврата назад
+    for (let s = 0; s <= 5; s++) {
+      if (!validate(s)) {
+        setStep(s)
+        return
+      }
+    }
     track('booking_submit', { service: f.service, channel: company.integrations.bookingEndpoint ? 'server' : 'whatsapp' })
     if (company.integrations.bookingEndpoint) {
       setStatus('sending')
@@ -142,7 +150,21 @@ export default function Booking() {
         const res = await fetch(company.integrations.bookingEndpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ vehicle: v as Vehicle, ...f, parts: draft.parts, estimate: draft.estimate, lang }),
+          credentials: 'omit',
+          body: JSON.stringify({
+            vehicle: v as Vehicle,
+            service: f.service,
+            problem: f.problem.trim(),
+            date: f.date,
+            time: f.time,
+            name: f.name.trim(),
+            phone: f.phone,
+            comment: f.comment.trim(),
+            consent: f.consent,
+            parts: draft.parts,
+            estimate: draft.estimate,
+            lang,
+          }),
         })
         if (!res.ok) throw new Error(String(res.status))
         setStatus('sent')
