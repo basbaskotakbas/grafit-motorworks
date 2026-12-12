@@ -10,10 +10,11 @@ import { PageHead } from '../components/Page'
 
 export default function Reviews() {
   const { t, tx } = useI18n()
-  useSeo(tx('Отзывы клиентов', 'Клиенттердің пікірлері', 'Customer reviews'), tx('Отзывы клиентов автосервиса в Google Maps и 2GIS.', 'Google Maps және 2GIS-тегі автосервис клиенттерінің пікірлері.', 'Customer reviews on Google Maps and 2GIS.'))
+  useSeo(tx('Отзывы клиентов', 'Клиенттердің пікірлері', 'Customer reviews'), tx('Kaskad PRO — 5.0 в 2ГИС (900+ оценок) и в Яндекс Картах (190 оценок), номинант 2GIS Awards 2026.', 'Kaskad PRO — 2ГИС-те 5.0 (900+ баға) және Яндекс Карталарда 5.0 (190 баға), 2GIS Awards 2026 номинанты.', 'Kaskad PRO: rated 5.0 on 2GIS (900+ ratings) and Yandex Maps (190 ratings), a 2GIS Awards 2026 nominee.'))
   const [src, setSrc] = useState<Review['source'] | ''>('')
   const list = reviews.filter((r) => !src || r.source === src)
   const avg = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : null
+  const yandex = `https://yandex.kz/maps/?text=${encodeURIComponent(company.mapQuery)}`
   const gmaps = company.googleMapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.mapQuery)}`
   return (
     <>
@@ -21,14 +22,32 @@ export default function Reviews() {
       <section className="section !pt-10">
         <div className="wrap grid gap-10 lg:grid-cols-[300px_1fr] lg:gap-14">
           <aside className="grid content-start gap-6">
-            <div className="panel p-6">
-              <p className="label mb-2">{tx('Средняя оценка', 'Орташа баға', 'Average rating')}</p>
-              <p className="num font-display text-[2.4rem] font-medium">{avg ? avg.toFixed(1) : '—'}</p>
-              <p className="text-[14px] text-muted">{avg ? `${reviews.length} ${tx('отзывов', 'пікір', 'reviews')}` : tx('Пока нет данных', 'Әзірге деректер жоқ', 'No data yet')}</p>
-            </div>
+            {company.ratings.map((r) => {
+              const name = typeof r.source === 'string' ? r.source : t(r.source)
+              return (
+                <div key={name} className="panel p-6">
+                  <p className="label mb-2">{name}</p>
+                  <p className="num flex items-center gap-2 font-display text-[2.4rem] font-medium">
+                    {r.value.toFixed(1)}
+                    <Star size={22} className="text-signal" fill="currentColor" aria-hidden="true" />
+                  </p>
+                  <p className="text-[14px] text-muted">
+                    {r.count}
+                    {r.plus ? '+' : ''} {tx('оценок', 'баға', 'ratings')}
+                  </p>
+                </div>
+              )
+            })}
+            <p className="text-[14px] text-metal">{tx('Номинант 2GIS Awards 2026', '2GIS Awards 2026 номинанты', '2GIS Awards 2026 nominee')}</p>
+            {avg && (
+              <p className="text-[14px] text-muted">
+                {tx('На сайте', 'Сайтта', 'On this site')}: {avg.toFixed(1)} · {reviews.length} {tx('отзывов', 'пікір', 'reviews')}
+              </p>
+            )}
             <div className="grid gap-2">
               <a href={gmaps} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">Google Maps</a>
               <a href={twoGisUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">2GIS</a>
+              <a href={yandex} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">{tx('Яндекс Карты', 'Яндекс Карталар', 'Yandex Maps')}</a>
               {company.googleReviewUrl && (
                 <a href={company.googleReviewUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">{tx('Оставить отзыв', 'Пікір қалдыру', 'Leave a review')}</a>
               )}
@@ -57,8 +76,8 @@ export default function Reviews() {
               </ul>
             ) : (
               <div className="grid gap-3 rounded-md border border-dashed border-line-strong p-8 text-muted">
-                <p className="text-[1.1rem] text-fg">{tx('Отзывов пока нет', 'Әзірге пікірлер жоқ', 'No reviews yet')}</p>
-                <p>{tx('Владелец добавляет реальные отзывы в src/data/content.ts (массив reviews) или подключает виджет карт. Почитать отзывы можно на Google Maps и 2GIS.', 'Иесі нақты пікірлерді src/data/content.ts (reviews массиві) ішіне қосады немесе карта виджетін қосады. Пікірлерді Google Maps пен 2GIS-тен оқуға болады.', 'The owner adds real reviews in src/data/content.ts (the reviews array) or connects a maps widget. You can read reviews on Google Maps and 2GIS.')}</p>
+                <p className="text-[1.1rem] text-fg">{tx('Отзывы — на картах', 'Пікірлер — карталарда', 'Reviews are on the maps')}</p>
+                <p>{tx('Более 1000 оценок Kaskad PRO и отзывы клиентов — в 2ГИС и Яндекс Картах. Откройте их по кнопкам слева.', 'Kaskad PRO-ның 1000-нан астам бағасы мен клиент пікірлері — 2ГИС пен Яндекс Карталарда. Оларды сол жақтағы батырмалар арқылы ашыңыз.', 'More than 1,000 ratings and customer reviews of Kaskad PRO are on 2GIS and Yandex Maps. Open them with the buttons on the left.')}</p>
               </div>
             )}
           </div>

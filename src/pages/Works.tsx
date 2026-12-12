@@ -11,17 +11,17 @@ import { BeforeAfter } from '../components/BeforeAfter'
 import { l } from '../i18n/l'
 
 export const workCats: Record<Work['cat'], ReturnType<typeof l>> = {
-  engine: l('Двигатель', 'Қозғалтқыш', 'Engine'),
-  chassis: l('Ходовая и тормоза', 'Жүріс бөлігі мен тежегіштер', 'Chassis and brakes'),
-  electric: l('Электрика', 'Электрика', 'Electrics'),
-  body: l('Кузов', 'Шанақ', 'Body'),
+  engine: l('ТО и масло', 'ТҚ және май', 'Service and oil'),
+  chassis: l('Тормоза', 'Тежегіштер', 'Brakes'),
+  electric: l('Камеры и электрика', 'Камералар мен электрика', 'Cameras and electrics'),
+  body: l('Защита кузова', 'Шанақты қорғау', 'Paint protection'),
   care: l('Детейлинг', 'Детейлинг', 'Detailing'),
 }
 
 export default function Works() {
   const { t, tx } = useI18n()
   useSeo(
-    tx('Наши работы: примеры ремонта', 'Біздің жұмыстар: жөндеу мысалдары', 'Our work: repair examples'),
+    tx('Наши работы: ТО и детейлинг', 'Біздің жұмыстар: ТҚ және детейлинг', 'Our work: servicing and detailing'),
     tx('Проекты до и после: проблема, выполненные работы и результат.', '«Дейін» және «кейін» жобалары: мәселе, орындалған жұмыстар және нәтиже.', 'Before and after projects: the problem, the work done and the result.'),
   )
   const [cat, setCat] = useState<Work['cat'] | ''>('')

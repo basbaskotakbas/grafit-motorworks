@@ -12,7 +12,7 @@ import { photos, src } from '../data/photos'
 import { useSeo } from '../lib/seo'
 import { openWhatsApp, mapsRouteUrl } from '../lib/contact'
 import { track } from '../lib/analytics'
-import { tenge, hoursText } from '../lib/format'
+import { tenge, hoursText, freeText } from '../lib/format'
 import { Img } from '../components/Img'
 import { WaIcon, useConsultMessage } from '../components/Chrome'
 import { OpenStatus } from '../components/OpenStatus'
@@ -22,7 +22,7 @@ import { CarTeaser } from '../components/CarTeaser'
 function Hero() {
   const { t, tx } = useI18n()
   const msg = useConsultMessage()
-  const strip = ['approval', 'pricing', 'diagnostics', 'parts-choice'] as const
+  const strip = ['mobil1', 'rating2gis', 'ratingYandex', 'awards'] as const
   const confirmed = company.advantages.filter((a) => strip.includes(a.id as (typeof strip)[number])).every((a) => a.confirmed)
   return (
     <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink" aria-labelledby="hero-title">
@@ -45,16 +45,16 @@ function Hero() {
 
       <div className="wrap flex flex-1 flex-col justify-end pb-10 pt-32 md:pb-14">
         <p className="label label-signal enter mb-5">
-          {tx('Автосервис', 'Автосервис', 'Car service')} · {t(company.city)}
+          {company.name} · Mobil 1 Center · {t(company.city)}
         </p>
         <h1 id="hero-title" className="h-hero enter enter-1 max-w-[14ch] md:max-w-[17ch]">
-          {tx('Ваш автомобиль заслуживает профессионального сервиса', 'Сіздің көлігіңіз кәсіби сервиске лайық', 'Your car deserves professional service')}
+          {tx('Замена масла и детейлинг в Шымкенте', 'Шымкентте май ауыстыру және детейлинг', 'Oil change and detailing in Shymkent')}
         </h1>
         <p className="lead enter enter-2 mt-6 max-w-xl text-metal">
           {tx(
-            'Точная диагностика, профессиональный ремонт и забота о каждой детали вашего автомобиля.',
-            'Дәл диагностика, кәсіби жөндеу және көлігіңіздің әр бөлшегіне қамқорлық.',
-            'Accurate diagnostics, expert repair and care for every part of your car.',
+            'Официальный Mobil 1 Center и Kaskad PRO Detailing. Замена масла — бесплатно при покупке масла у нас; бронеплёнка, полировка, химчистка и тонировка — в одном месте.',
+            'Ресми Mobil 1 Center және Kaskad PRO Detailing. Майды бізден сатып алсаңыз, ауыстыру — тегін; қорғаныш пленкасы, жылтырату, химиялық тазалау және тонировка — бір жерде.',
+            'An official Mobil 1 Center and Kaskad PRO Detailing. Free oil change when you buy the oil from us; PPF, polishing, interior cleaning and tint under one roof.',
           )}
         </p>
         <div className="enter enter-3 mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -77,7 +77,10 @@ function Hero() {
             {strip.map((id, i) => (
               <li key={id} className="flex gap-3">
                 <span className="num font-display text-[13px] text-signal">0{i + 1}</span>
-                <span className="text-[14px] leading-snug text-metal">{t(advantages[id].title)}</span>
+                <span className="grid gap-0.5 text-[14px] leading-snug">
+                  <span className="text-fg">{t(advantages[id].title)}</span>
+                  <span className="text-[12px] text-dim">{t(advantages[id].text)}</span>
+                </span>
               </li>
             ))}
           </ul>
@@ -171,8 +174,14 @@ function ServicesIndex() {
                     <span className="mt-1 hidden max-w-lg text-[14px] text-muted md:block">{t(s.short)}</span>
                   </span>
                   <span className="num text-right text-[15px] md:text-left">
-                    <span className="text-dim">{t(ui.common.from)} </span>
-                    {tenge(s.price[0], lang)}
+                    {s.price[1] === 0 ? (
+                      freeText(lang)
+                    ) : (
+                      <>
+                        <span className="text-dim">{t(ui.common.from)} </span>
+                        {tenge(s.price[0], lang)}
+                      </>
+                    )}
                   </span>
                   <span className="num col-start-2 text-[13px] text-dim md:col-start-auto">{hoursText(s.hours[0], lang)}+</span>
                   <ArrowRight size={18} className="hidden text-dim transition-transform group-hover:translate-x-1 group-hover:text-fg md:block" aria-hidden="true" />
@@ -203,7 +212,7 @@ function Trust() {
         <div className="grid gap-6 md:grid-cols-[1fr_1fr] md:items-end">
           <h2 id="trust-title" className="h-section max-w-xl">{tx('Почему нам доверяют свой автомобиль', 'Неге бізге көлігін сеніп тапсырады', 'Why people trust us with their car')}</h2>
           <p className="lead max-w-md md:justify-self-end">
-            {tx('Без навязанных услуг: сначала причина и смета, потом работа — только после вашего согласия.', 'Таңылған қызметтерсіз: алдымен себеп пен смета, содан кейін жұмыс — тек сіздің келісіміңізден кейін.', 'No upselling: cause and estimate first, then the work, and only once you agree.')}
+            {tx('5.0 в 2ГИС (900+ оценок) и в Яндекс Картах (190 оценок). Пока мы работаем — зона ожидания, Wi-Fi и кофе по жетону.', '2ГИС-те 5.0 (900+ баға) және Яндекс Карталарда 5.0 (190 баға). Біз жұмыс істеп жатқанда — күту аймағы, Wi-Fi және жетон бойынша кофе.', 'Rated 5.0 on 2GIS (900+ ratings) and Yandex Maps (190 ratings). While we work: a waiting area, Wi-Fi and coffee with a token.')}
           </p>
         </div>
         <ul className="mt-14 grid border-t border-black/15 sm:grid-cols-2 lg:grid-cols-3">
@@ -368,6 +377,7 @@ function Visit() {
           <div className="grid gap-5">
             <OpenStatus />
             <h3 className="text-[clamp(1.5rem,2.6vw,2.2rem)]">{t(company.address)}</h3>
+            <p className="-mt-2 text-[14px] text-muted">{t(company.landmark)}</p>
             <dl className="grid gap-2 text-[15px]">
               {[1, 6, 0].map((d) => {
                 const h = company.hours[d]
@@ -399,8 +409,8 @@ function Visit() {
 export default function Home() {
   const { tx } = useI18n()
   useSeo(
-    tx('Автосервис в Алматы: диагностика и ремонт автомобилей', 'Алматыдағы автосервис: көліктерді диагностикалау және жөндеу', 'Car service in Almaty: diagnostics and repair'),
-    tx('Компьютерная диагностика, ремонт двигателя, подвески и тормозов, ТО. Прозрачные цены, согласование работ, запись онлайн и в WhatsApp.', 'Компьютерлік диагностика, қозғалтқышты, аспаны және тежегіштерді жөндеу, ТҚ. Ашық бағалар, жұмыстарды келісу, онлайн және WhatsApp арқылы жазылу.', 'Computer diagnostics, engine, suspension and brake repair, servicing. Clear prices, work approved by you, booking online and on WhatsApp.'),
+    tx('Замена масла и детейлинг в Шымкенте — Mobil 1 Center', 'Шымкентте май ауыстыру және детейлинг — Mobil 1 Center', 'Oil change and detailing in Shymkent — Mobil 1 Center'),
+    tx('Kaskad PRO — официальный Mobil 1 Center в Шымкенте: бесплатная замена масла при покупке масла, обслуживание АКПП, диагностика. Детейлинг: бронеплёнка, полировка, керамика, химчистка, тонировка. 5.0 в 2ГИС.', 'Kaskad PRO — Шымкенттегі ресми Mobil 1 Center: майды сатып алғанда тегін май ауыстыру, АКПП-ға қызмет көрсету, диагностика. Детейлинг: қорғаныш пленкасы, жылтырату, керамика, химиялық тазалау, тонировка. 2ГИС-те 5.0.', 'Kaskad PRO, an official Mobil 1 Center in Shymkent: free oil change with oil purchase, gearbox service and diagnostics. Detailing: PPF, polishing, ceramic, interior cleaning and tint. Rated 5.0 on 2GIS.'),
   )
   return (
     <>

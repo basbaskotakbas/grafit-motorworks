@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, Check, ImagePlus, Info } from 'lucide-react'
 import { useI18n } from '../i18n'
 import { ui } from '../i18n/ui'
 import { company } from '../config/company'
-import { services, serviceBySlug } from '../data/services'
+import { services, serviceBySlug, serviceGroups, lineForService } from '../data/services'
 import { componentById } from '../data/components'
 import { brandById } from '../data/vehicles'
 import { useSeo } from '../lib/seo'
@@ -175,7 +175,7 @@ export default function Booking() {
       return
     }
     setStatus('composed')
-    openWhatsApp(message, 'booking')
+    openWhatsApp(message, 'booking', lineForService(f.service))
   }
 
   const brand = brandById(v.brand)
@@ -218,14 +218,26 @@ export default function Booking() {
             {step === 1 && (
               <fieldset className="grid gap-3">
                 <legend className="sr-only">{tx('Услуга', 'Қызмет', 'Service')}</legend>
-                <div className="grid gap-2 sm:grid-cols-2">
-                  {[{ slug: 'unknown', label: tx('Не знаю — нужна диагностика', 'Білмеймін — диагностика керек', 'Not sure — I need diagnostics') }, ...services.map((s) => ({ slug: s.slug, label: t(s.name) }))].map((o) => (
-                    <label key={o.slug} className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-md border px-4 py-3 text-[15px] transition ${f.service === o.slug ? 'border-signal bg-signal/10' : 'border-line hover:border-line-strong'}`}>
-                      <input type="radio" name="service" value={o.slug} checked={f.service === o.slug} onChange={() => set('service', o.slug)} className="size-4 accent-[#ff5b1f]" />
-                      {o.label}
-                    </label>
-                  ))}
-                </div>
+                {[
+                  { key: 'unknown', title: '', items: [{ slug: 'unknown', label: tx('Не знаю — нужна диагностика', 'Білмеймін — диагностика керек', 'Not sure — I need diagnostics') }] },
+                  ...(Object.keys(serviceGroups) as (keyof typeof serviceGroups)[]).map((g) => ({
+                    key: g,
+                    title: t(serviceGroups[g]),
+                    items: services.filter((s) => s.group === g).map((s) => ({ slug: s.slug, label: t(s.name) })),
+                  })),
+                ].map((grp) => (
+                  <div key={grp.key} className="grid gap-2">
+                    {grp.title && <p className="label mt-3">{grp.title}</p>}
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      {grp.items.map((o) => (
+                        <label key={o.slug} className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-md border px-4 py-3 text-[15px] transition ${f.service === o.slug ? 'border-signal bg-signal/10' : 'border-line hover:border-line-strong'}`}>
+                          <input type="radio" name="service" value={o.slug} checked={f.service === o.slug} onChange={() => set('service', o.slug)} className="size-4 accent-[#ff5b1f]" />
+                          {o.label}
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                ))}
                 {errors.service && <p className="err">{errors.service}</p>}
               </fieldset>
             )}

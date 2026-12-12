@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /account
 
-Sitemap: https://grafit-motorworks.example/sitemap.xml
+Sitemap: https://kaskad-pro.example/sitemap.xml

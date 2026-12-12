@@ -64,9 +64,9 @@ export const ui = {
       'The final price is set after diagnostics and agreed with you. No work starts without your approval.',
     ),
     demoPrices: l(
-      'Цены — демонстрационный прайс для примера расчёта, не публичная оферта.',
-      'Бағалар — есептеу үлгісіне арналған демо-прайс, жария оферта емес.',
-      'Prices are a demo price list to show how estimates work, not a public offer.',
+      'Цены ориентировочные и не являются публичной офертой — точную стоимость назовёт мастер.',
+      'Бағалар шамамен берілген және жария оферта емес — нақты құнын шебер айтады.',
+      'Prices are estimates, not a public offer; the technician will confirm the exact cost.',
     ),
     open: l('Открыто', 'Ашық', 'Open'),
     closed: l('Закрыто', 'Жабық', 'Closed'),

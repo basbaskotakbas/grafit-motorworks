@@ -3,8 +3,11 @@ import type { Lang } from '../i18n/l'
 
 export const tenge = (n: number, lang: Lang) => new Intl.NumberFormat(LOCALE[lang], { maximumFractionDigits: 0 }).format(n) + ' ₸'
 
+/** Услуга без отдельной оплаты (например, подбор масла) */
+export const freeText = (lang: Lang) => (lang === 'kk' ? 'тегін' : lang === 'en' ? 'free' : 'бесплатно')
+
 export const tengeRange = ([a, b]: [number, number], lang: Lang) =>
-  a === b ? tenge(a, lang) : `${new Intl.NumberFormat(LOCALE[lang]).format(a)} – ${tenge(b, lang)}`
+  a === 0 && b === 0 ? freeText(lang) : a === b ? tenge(a, lang) : `${new Intl.NumberFormat(LOCALE[lang]).format(a)} – ${tenge(b, lang)}`
 
 export const hoursText = (h: number, lang: Lang) => {
   const u = lang === 'kk' ? 'сағ' : lang === 'en' ? 'h' : 'ч'

@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { useI18n } from '../i18n'
 import { ui } from '../i18n/ui'
-import { services, serviceGroups, type Service } from '../data/services'
+import { services, serviceGroups, lineForService, type Service } from '../data/services'
 import { brandById } from '../data/vehicles'
 import { useSeo } from '../lib/seo'
 import { quoteService } from '../lib/estimate'
@@ -62,6 +62,7 @@ export function ServiceRow({ s }: { s: Service }) {
                 [tx('Автомобиль', 'Көлік', 'Car'), car],
               ]),
               'service-row',
+              lineForService(s.slug),
             )
           }
         >
@@ -79,7 +80,7 @@ export default function Services() {
   const [group, setGroup] = useState<Service['group'] | 'all'>('all')
   useSeo(
     tx('Услуги и цены автосервиса', 'Автосервис қызметтері мен бағалары', 'Services and prices'),
-    tx('20 видов работ: диагностика, двигатель, КПП, подвеска, тормоза, автоэлектрика, шиномонтаж, кондиционеры, кузов и детейлинг. Ориентировочные цены и сроки.', '20 жұмыс түрі: диагностика, қозғалтқыш, беріліс қорабы, аспа, тежегіштер, автоэлектрика, шина жөндеу, кондиционерлер, шанақ және детейлинг. Бағдарлы бағалар мен мерзімдер.', '20 services: diagnostics, engine, gearbox, suspension, brakes, electrics, tyres, air con, body and detailing. Estimated prices and times.'),
+    tx('Два направления Kaskad PRO в Шымкенте: ТО и замена масла в официальном Mobil 1 Center и детейлинг — бронеплёнка, полировка, химчистка, тонировка, шумоизоляция. Ориентировочные цены и сроки.', 'Шымкенттегі Kaskad PRO-ның екі бағыты: ресми Mobil 1 Center-де ТҚ және май ауыстыру, детейлинг — қорғаныш пленкасы, жылтырату, химиялық тазалау, тонировка, шуды оқшаулау. Бағдарлы бағалар мен мерзімдер.', 'Kaskad PRO in Shymkent, two lines of work: servicing and oil changes at an official Mobil 1 Center, and detailing: PPF, polishing, interior cleaning, tint and sound deadening. Estimated prices and times.'),
   )
   const groups = useMemo(() => (Object.keys(serviceGroups) as Service['group'][]).filter((g) => group === 'all' || g === group), [group])
 

@@ -44,7 +44,7 @@ export const posts: Post[] = [
     ],
   },
   {
-    slug: 'prepare-car-for-winter', photo: 'battery', date: '2026-10-20', minutes: 5, service: 'scheduled-maintenance',
+    slug: 'prepare-car-for-winter', photo: 'battery', date: '2026-10-20', minutes: 5, service: 'oil-change',
     title: l('Как подготовить автомобиль к зиме?', 'Көлікті қысқа қалай дайындау керек?', 'How to get your car ready for winter'),
     lead: l('Короткий чек-лист перед первыми морозами, который экономит время и нервы в январе.', 'Алғашқы аяздар алдындағы қысқа чек-парақ, қаңтарда уақыт пен жүйкені үнемдейді.', 'A short checklist before the first frosts that saves time and stress in January.'),
     sections: [
@@ -54,7 +54,7 @@ export const posts: Post[] = [
     ],
   },
   {
-    slug: 'timing-belt-when', photo: 'timing', date: '2026-08-21', minutes: 4, service: 'timing-belt-chain',
+    slug: 'timing-belt-when', photo: 'timing', date: '2026-08-21', minutes: 4, service: 'computer-diagnostics',
     title: l('Когда нужно менять ремень ГРМ?', 'ГТМ белдігін қашан ауыстыру керек?', 'When should you replace the timing belt?'),
     lead: l('Ремень ГРМ редко предупреждает о скором обрыве. Поэтому его меняют по регламенту, а не по ощущениям.', 'ГТМ белдігі үзілетінін сирек ескертеді. Сондықтан оны сезім бойынша емес, регламент бойынша ауыстырады.', 'A timing belt rarely warns you before it breaks, so it is replaced on schedule, not by feel.'),
     sections: [
@@ -64,7 +64,7 @@ export const posts: Post[] = [
     ],
   },
   {
-    slug: 'bad-shock-absorbers', photo: 'shock', date: '2026-08-07', minutes: 3, service: 'suspension-repair',
+    slug: 'bad-shock-absorbers', photo: 'shock', date: '2026-08-07', minutes: 3, service: 'computer-diagnostics',
     title: l('Как понять, что амортизаторы неисправны?', 'Амортизаторлардың ақаулы екенін қалай түсінуге болады?', 'How to tell your shock absorbers are worn'),
     lead: l('Изношенные амортизаторы не только ухудшают комфорт, но и увеличивают тормозной путь.', 'Тозған амортизаторлар жайлылықты нашарлатып қана қоймай, тежеу жолын да ұзартады.', 'Worn shocks do not just spoil comfort: they also lengthen braking distances.'),
     sections: [
@@ -74,7 +74,7 @@ export const posts: Post[] = [
     ],
   },
   {
-    slug: 'choosing-quality-parts', photo: 'toolbox', date: '2026-07-24', minutes: 5, service: 'scheduled-maintenance',
+    slug: 'choosing-quality-parts', photo: 'toolbox', date: '2026-07-24', minutes: 5, service: 'oil-change',
     title: l('Как выбрать качественные запчасти?', 'Сапалы бөлшектерді қалай таңдауға болады?', 'How to choose quality parts'),
     lead: l('Оригинал или аналог — не вопрос «хорошо или плохо». Это вопрос задачи, бюджета и производителя.', 'Түпнұсқа ма, аналог па — «жақсы ма, жаман ба» деген сұрақ емес. Бұл міндет, бюджет және өндіруші туралы сұрақ.', 'Original or aftermarket is not a question of good or bad. It is about the job, the budget and the maker.'),
     sections: [

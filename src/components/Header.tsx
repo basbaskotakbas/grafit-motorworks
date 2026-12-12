@@ -129,16 +129,6 @@ export function Header() {
             {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
             <span className="text-[14px]">{t(open ? ui.nav.close : ui.nav.menu)}</span>
           </button>
-          <button
-            type="button"
-            className="btn btn-secondary btn-sm !hidden !px-3 xl:!inline-flex"
-            aria-expanded={open}
-            aria-controls="site-menu"
-            aria-label={t(ui.nav.more)}
-            onClick={() => setOpen((o) => !o)}
-          >
-            {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
-          </button>
         </div>
       </div>
 

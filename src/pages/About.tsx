@@ -5,23 +5,22 @@ import { ui } from '../i18n/ui'
 import { company } from '../config/company'
 import { advantages, processSteps } from '../data/content'
 import { useSeo } from '../lib/seo'
-import { PageHead, DemoNote } from '../components/Page'
+import { PageHead } from '../components/Page'
 import { Img } from '../components/Img'
 
 export default function About() {
   const { t, tx } = useI18n()
   useSeo(
     tx('О компании', 'Компания туралы', 'About us'),
-    tx('Принципы работы автосервиса: диагностика до ремонта, согласование, фотоотчёт и контроль качества.', 'Автосервистің жұмыс қағидаттары: жөндеуге дейін диагностика, келісу, фотоесеп және сапаны бақылау.', 'How we work: diagnostics before repair, your approval, a photo report and quality control.'),
+    tx('Kaskad PRO в Шымкенте: центр замены масла, Kaskad PRO Detailing и официальный Mobil 1 Center. 5.0 в 2ГИС и Яндекс Картах, номинант 2GIS Awards 2026.', 'Шымкенттегі Kaskad PRO: май ауыстыру орталығы, Kaskad PRO Detailing және ресми Mobil 1 Center. 2ГИС пен Яндекс Карталарда 5.0, 2GIS Awards 2026 номинанты.', 'Kaskad PRO in Shymkent: oil change centre, Kaskad PRO Detailing and an official Mobil 1 Center. Rated 5.0 on 2GIS and Yandex Maps, a 2GIS Awards 2026 nominee.'),
   )
   return (
     <>
       <PageHead
         title={tx('О компании', 'Компания туралы', 'About us')}
         label={company.name}
-        lead={tx('Мы ремонтируем автомобили так, как хотели бы, чтобы ремонтировали наш: сначала причина, потом смета, затем работа — с вашего согласия.', 'Біз көліктерді өз көлігімізді жөндегендей жөндейміз: алдымен себеп, содан кейін смета, кейін жұмыс — сіздің келісіміңізбен.', 'We repair cars the way we would want ours repaired: cause first, then an estimate, then the work, with your approval.')}
+        lead={tx('Под одной крышей — центр замены масла, Kaskad PRO Detailing и официальный Mobil 1 Center в Казахстане. Обслуживаем автомобиль и ухаживаем за ним, пока вы отдыхаете в зоне ожидания с кофе.', 'Бір шатыр астында — май ауыстыру орталығы, Kaskad PRO Detailing және Қазақстандағы ресми Mobil 1 Center. Сіз күту аймағында кофе ішіп отырғанда көлігіңізге қызмет көрсетіп, күтім жасаймыз.', 'Under one roof: an oil change centre, Kaskad PRO Detailing and an official Mobil 1 Center in Kazakhstan. We service and care for your car while you relax with a coffee in the waiting area.')}
       >
-        <DemoNote>{tx('Год основания, опыт команды, оборудование и сертификаты владелец заполняет в src/config/company.ts. Мы не публикуем непроверенные цифры.', 'Құрылған жылы, команда тәжірибесі, жабдық пен сертификаттарды иесі src/config/company.ts ішінде толтырады. Біз тексерілмеген сандарды жарияламаймыз.', 'The founding year, team experience, equipment and certificates are filled in by the owner in src/config/company.ts. We do not publish unverified figures.')}</DemoNote>
       </PageHead>
       <section className="section !pt-12">
         <div className="wrap grid gap-4 md:grid-cols-[1.4fr_1fr]">
@@ -38,7 +37,7 @@ export default function About() {
       </section>
       <section className="paper section">
         <div className="wrap">
-          <h2 className="h-section max-w-2xl">{tx('Принципы работы', 'Жұмыс қағидаттары', 'How we work')}</h2>
+          <h2 className="h-section max-w-2xl">{tx('Почему выбирают Kaskad PRO', 'Неге Kaskad PRO-ны таңдайды', 'Why drivers choose Kaskad PRO')}</h2>
           <ul className="mt-12 grid gap-x-10 gap-y-10 border-t border-black/15 pt-10 sm:grid-cols-2 lg:grid-cols-3">
             {company.advantages.map((a) => (
               <li key={a.id} className="grid content-start gap-2">
@@ -52,11 +51,11 @@ export default function About() {
       <section className="section">
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
           <div>
-            <h2 className="h-section">{tx('Оборудование', 'Жабдық', 'Equipment')}</h2>
-            <p className="lead mt-5">{tx('Сканеры дилерского уровня, стенд развал-схождения, балансировка, станция заправки кондиционеров, подъёмники. Точный список и модели добавляет владелец.', 'Дилерлік деңгейдегі сканерлер, бұрыштарды реттеу стенді, теңгеру, кондиционерлерге толтыру станциясы, көтергіштер. Нақты тізім мен модельдерді иесі қосады.', 'Dealer-level scan tools, an alignment rig, wheel balancing, an A/C service station and lifts. The owner adds the exact list and models.')}</p>
+            <h2 className="h-section">{tx('Комфорт и оплата', 'Жайлылық және төлем', 'Comfort and payment')}</h2>
+            <p className="lead mt-5">{tx('Зона ожидания, Wi-Fi и кофейня — чай или кофе бесплатно по жетону. Постоянным клиентам скидка 5%.', 'Күту аймағы, Wi-Fi және кофехана — шай немесе кофе жетон бойынша тегін. Тұрақты клиенттерге 5% жеңілдік.', 'A waiting area, Wi-Fi and a coffee bar with free tea or coffee by token. Regular customers get 5% off.')} {t(company.payment)}</p>
             <div className="mt-8 grid grid-cols-2 gap-3">
-              <div className="frame aspect-square"><Img k="balancer" sizes="25vw" /></div>
-              <div className="frame aspect-square"><Img k="obd" sizes="25vw" /></div>
+              <div className="frame aspect-square"><Img k="dipstick" sizes="25vw" /></div>
+              <div className="frame aspect-square"><Img k="headlightHand" sizes="25vw" /></div>
             </div>
           </div>
           <div>

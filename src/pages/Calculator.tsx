@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { Box, CalendarCheck, Plus, Save, Trash2, X } from 'lucide-react'
 import { useI18n } from '../i18n'
 import { ui } from '../i18n/ui'
-import { services } from '../data/services'
+import { services, serviceGroups, lineForService } from '../data/services'
 import { components, componentById, systems } from '../data/components'
 import { serviceBySlug } from '../data/services'
 import { useSeo } from '../lib/seo'
@@ -86,6 +86,9 @@ export default function Calculator() {
   const lo = useAnimatedNumber(total[0])
   const hi = useAnimatedNumber(total[1])
 
+  // Расчёт уходит в линию детейлинга, только если все услуги в нём — детейлинг
+  const svcIds = items.filter((i) => i.kind === 'service').map((i) => i.id)
+  const waLine = svcIds.length && svcIds.every((id) => lineForService(id) === 'detailing') ? 'detailing' : 'oil'
   const has = (kind: EstimateItem['kind'], id: string) => items.some((i) => i.kind === kind && i.id === id)
   const toggleExtra = (id: string) => (has('extra', id) ? removeFromEstimate('extra', id) : addToEstimate({ kind: 'extra', id }))
 
@@ -138,10 +141,16 @@ export default function Calculator() {
                   <div className="flex gap-2">
                     <select className="input" value={addService} onChange={(e) => setAddService(e.target.value)}>
                       <option value="">—</option>
-                      {services.map((s) => (
-                        <option key={s.slug} value={s.slug} disabled={has('service', s.slug)}>
-                          {t(s.name)}
-                        </option>
+                      {(Object.keys(serviceGroups) as (keyof typeof serviceGroups)[]).map((g) => (
+                        <optgroup key={g} label={t(serviceGroups[g])}>
+                          {services
+                            .filter((s) => s.group === g)
+                            .map((s) => (
+                              <option key={s.slug} value={s.slug} disabled={has('service', s.slug)}>
+                                {t(s.name)}
+                              </option>
+                            ))}
+                        </optgroup>
                       ))}
                     </select>
                     <button type="button" className="btn btn-secondary !px-4" disabled={!addService} aria-label={tx('Добавить услугу', 'Қызмет қосу', 'Add a service')} onClick={() => (addToEstimate({ kind: 'service', id: addService }), setAddService(''))}>
@@ -284,7 +293,7 @@ export default function Calculator() {
                 <button type="button" className="btn btn-primary" onClick={book} disabled={!lines.length}>
                   <CalendarCheck size={17} aria-hidden="true" /> {t(ui.cta.bookShort)}
                 </button>
-                <button type="button" className="btn btn-wa" disabled={!lines.length} onClick={() => openWhatsApp(message, 'calculator')}>
+                <button type="button" className="btn btn-wa" disabled={!lines.length} onClick={() => openWhatsApp(message, 'calculator', waLine)}>
                   <WaIcon /> {tx('Отправить расчёт в WhatsApp', 'Есепті WhatsApp-қа жіберу', 'Send estimate on WhatsApp')}
                 </button>
                 <div className="grid grid-cols-2 gap-2">
@@ -294,7 +303,7 @@ export default function Calculator() {
                   <button
                     type="button"
                     className="btn btn-secondary btn-sm"
-                    onClick={() => openWhatsApp(composeMessage(`${t(ui.wa.hello)} ${tx('Хочу задать вопрос мастеру по расчёту.', 'Есеп бойынша шеберге сұрақ қойғым келеді.', 'I have a question for a technician about my estimate.')}`, [[tx('Автомобиль', 'Көлік', 'Car'), car], [tx('Позиции', 'Позициялар', 'Items'), lines.map((l) => l.name).join(', ')]]), 'calculator-master')}
+                    onClick={() => openWhatsApp(composeMessage(`${t(ui.wa.hello)} ${tx('Хочу задать вопрос мастеру по расчёту.', 'Есеп бойынша шеберге сұрақ қойғым келеді.', 'I have a question for a technician about my estimate.')}`, [[tx('Автомобиль', 'Көлік', 'Car'), car], [tx('Позиции', 'Позициялар', 'Items'), lines.map((l) => l.name).join(', ')]]), 'calculator-master', waLine)}
                   >
                     {tx('Спросить мастера', 'Шеберден сұрау', 'Ask a technician')}
                   </button>

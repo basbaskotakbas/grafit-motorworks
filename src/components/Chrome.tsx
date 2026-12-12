@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { CalendarCheck, Copy, MessageCircle, Phone, X } from 'lucide-react'
 import { useI18n } from '../i18n'
 import { ui } from '../i18n/ui'
-import { company } from '../config/company'
+import { company, type LineId } from '../config/company'
 import { callPhone, composeMessage, openWhatsApp, waDialogStore } from '../lib/contact'
 import { prefsStore } from '../lib/store'
 import { track } from '../lib/analytics'
@@ -201,9 +201,9 @@ export function Footer() {
           <Logo />
           <p className="max-w-sm text-[15px] text-muted">
             {tx(
-              'Диагностика, ремонт и обслуживание автомобилей. Сначала причина, потом смета, потом работа — только с вашего согласия.',
-              'Көліктерді диагностикалау, жөндеу және қызмет көрсету. Алдымен себеп, содан кейін смета, содан кейін жұмыс — тек сіздің келісіміңізбен.',
-              'Car diagnostics, repair and maintenance. Cause first, then an estimate, then the work, and only with your approval.',
+              'Центр замены масла, Kaskad PRO Detailing и официальный Mobil 1 Center в Шымкенте. 5.0 в 2ГИС и Яндекс Картах.',
+              'Шымкенттегі май ауыстыру орталығы, Kaskad PRO Detailing және ресми Mobil 1 Center. 2ГИС пен Яндекс Карталарда 5.0.',
+              'Oil change centre, Kaskad PRO Detailing and an official Mobil 1 Center in Shymkent. Rated 5.0 on 2GIS and Yandex Maps.',
             )}
           </p>
           <OpenStatus />
@@ -232,16 +232,28 @@ export function Footer() {
         </nav>
         <div className="grid content-start gap-4 text-[15px]">
           <p className="text-muted">{t(company.address)}</p>
-          <button type="button" onClick={() => callPhone('footer')} className="flex min-h-11 items-center gap-2 text-left font-semibold hover:text-signal">
-            <Phone size={16} aria-hidden="true" />
-            <span className="num">{company.phoneDisplay}</span>
-          </button>
+          {(Object.keys(company.lines) as LineId[]).map((id) => (
+            <button key={id} type="button" onClick={() => callPhone('footer', id)} className="grid min-h-11 text-left hover:text-signal">
+              <span className="text-[12px] text-dim">{t(company.lines[id].label)}</span>
+              <span className="flex items-center gap-2 font-semibold">
+                <Phone size={16} aria-hidden="true" />
+                <span className="num">{company.lines[id].phoneDisplay}</span>
+              </span>
+            </button>
+          ))}
           <button type="button" onClick={() => openWhatsApp(msg, 'footer')} className="btn btn-wa w-full sm:w-fit">
             <WaIcon /> {t(ui.cta.writeWa)}
           </button>
           <a href={`mailto:${company.email}`} className="link w-fit text-muted hover:text-fg">
             {company.email}
           </a>
+          <div className="flex flex-wrap gap-x-4 gap-y-1">
+            {company.instagram.map((ig) => (
+              <a key={ig.url} href={ig.url} target="_blank" rel="noopener noreferrer" className="link text-muted hover:text-fg">
+                Instagram {ig.handle}
+              </a>
+            ))}
+          </div>
         </div>
       </div>
       <div className="border-t border-line">

@@ -3,7 +3,7 @@ import { ArrowRight, Box, CalendarCheck, Check } from 'lucide-react'
 import { useI18n } from '../i18n'
 import { ui } from '../i18n/ui'
 import { company } from '../config/company'
-import { serviceBySlug, services, serviceGroups } from '../data/services'
+import { serviceBySlug, services, serviceGroups, lineForService } from '../data/services'
 import { componentById } from '../data/components'
 import { posts } from '../data/blog'
 import { useSeo } from '../lib/seo'
@@ -125,6 +125,7 @@ export default function ServiceDetail() {
                         [tx('Ориентировочно', 'Шамамен', 'Estimate'), tengeRange(q.labor, lang)],
                       ]),
                       'service-detail',
+                      lineForService(s.slug),
                     )
                   }
                 >

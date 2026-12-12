@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { Mail, MapPin, Phone } from 'lucide-react'
+import { AtSign, Mail, MapPin, Phone } from 'lucide-react'
 import { useI18n } from '../i18n'
 import { ui } from '../i18n/ui'
-import { company, isPhoneConfigured } from '../config/company'
+import { company, isPhoneConfigured, type LineId } from '../config/company'
 import { useSeo } from '../lib/seo'
 import { callPhone, mapsRouteUrl, openWhatsApp, twoGisUrl } from '../lib/contact'
 import { PageHead } from '../components/Page'
@@ -23,7 +23,7 @@ export default function Contacts() {
   const { t, tx } = useI18n()
   const msg = useConsultMessage()
   const [map, setMap] = useState(false)
-  useSeo(tx('Контакты и адрес автосервиса', 'Автосервистің байланыстары мен мекенжайы', 'Contacts and address'), tx('Адрес, график работы, телефон и WhatsApp. Построить маршрут в Google Maps или 2GIS.', 'Мекенжай, жұмыс кестесі, телефон және WhatsApp. Google Maps немесе 2GIS-те бағыт құру.', 'Address, opening hours, phone and WhatsApp. Get directions in Google Maps or 2GIS.'))
+  useSeo(tx('Контакты и адрес автосервиса', 'Автосервистің байланыстары мен мекенжайы', 'Contacts and address'), tx('Kaskad PRO, Шымкент, ул. Байтерекова, 724. Пн–Сб 10:00–18:00. Замена масла: +7 701 541 55 45, детейлинг: +7 701 101 01 55. Маршрут в Google Maps или 2GIS.', 'Kaskad PRO, Шымкент, Байтереков к-сі, 724. Дс–Сн 10:00–18:00. Май ауыстыру: +7 701 541 55 45, детейлинг: +7 701 101 01 55. Google Maps немесе 2GIS-те бағыт.', 'Kaskad PRO, 724 Baiterekov St, Shymkent. Mon–Sat 10:00–18:00. Oil change: +7 701 541 55 45, detailing: +7 701 101 01 55. Directions in Google Maps or 2GIS.'))
   return (
     <>
       <PageHead title={t(ui.nav.contacts)} label={t(company.city)} />
@@ -32,17 +32,41 @@ export default function Contacts() {
           <div className="grid content-start gap-8">
             <OpenStatus />
             <div className="grid gap-5 text-[16px]">
-              <p className="flex gap-3"><MapPin size={20} className="mt-0.5 shrink-0 text-signal" aria-hidden="true" />{t(company.address)}</p>
               <p className="flex gap-3">
-                <Phone size={20} className="mt-0.5 shrink-0 text-signal" aria-hidden="true" />
-                {isPhoneConfigured() ? (
-                  <a href={`tel:${company.phone}`} className="link num" onClick={() => callPhone('contacts')}>{company.phoneDisplay}</a>
-                ) : (
-                  <span className="text-muted">{t(ui.wa.phoneNotSet)}</span>
-                )}
+                <MapPin size={20} className="mt-0.5 shrink-0 text-signal" aria-hidden="true" />
+                <span className="grid gap-1">
+                  {t(company.address)}
+                  <span className="text-[14px] text-muted">{t(company.landmark)}</span>
+                </span>
               </p>
+              {(Object.keys(company.lines) as LineId[]).map((id) => {
+                const ln = company.lines[id]
+                return (
+                  <div key={id} className="flex gap-3">
+                    <Phone size={20} className="mt-0.5 shrink-0 text-signal" aria-hidden="true" />
+                    <div className="grid gap-1">
+                      <span className="text-[13px] text-dim">{t(ln.label)} · {tx('телефон и WhatsApp', 'телефон және WhatsApp', 'phone and WhatsApp')}</span>
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                        {isPhoneConfigured(id) ? (
+                          <a href={`tel:${ln.phone}`} className="link num" onClick={(e) => (e.preventDefault(), callPhone('contacts', id))}>{ln.phoneDisplay}</a>
+                        ) : (
+                          <span className="text-muted">{t(ui.wa.phoneNotSet)}</span>
+                        )}
+                        <button type="button" className="btn btn-wa btn-sm" onClick={() => openWhatsApp(msg, `contacts-${id}`, id)}><WaIcon size={15} /> WhatsApp</button>
+                      </div>
+                    </div>
+                  </div>
+                )
+              })}
               <p className="flex gap-3"><Mail size={20} className="mt-0.5 shrink-0 text-signal" aria-hidden="true" /><a href={`mailto:${company.email}`} className="link">{company.email}</a></p>
-              {company.instagram && <a href={company.instagram} target="_blank" rel="noopener noreferrer" className="link w-fit">Instagram</a>}
+              <div className="flex gap-3">
+                <AtSign size={20} className="mt-0.5 shrink-0 text-signal" aria-hidden="true" />
+                <div className="flex flex-wrap gap-x-4 gap-y-1">
+                  {company.instagram.map((ig) => (
+                    <a key={ig.url} href={ig.url} target="_blank" rel="noopener noreferrer" className="link">{ig.handle}</a>
+                  ))}
+                </div>
+              </div>
             </div>
             <dl className="grid gap-0 border-t border-line text-[15px]">
               {DAYS.map((d, i) => {
@@ -56,7 +80,6 @@ export default function Contacts() {
               })}
             </dl>
             <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-              <button type="button" className="btn btn-wa" onClick={() => openWhatsApp(msg, 'contacts')}><WaIcon /> WhatsApp</button>
               <a href={mapsRouteUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">{t(ui.cta.route)}</a>
               <a href={twoGisUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">2GIS</a>
             </div>

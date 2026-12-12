@@ -5,7 +5,8 @@ import { offers } from '../data/content'
 import { serviceBySlug } from '../data/services'
 import { useSeo } from '../lib/seo'
 import { composeMessage, openWhatsApp } from '../lib/contact'
-import { PageHead, DemoNote } from '../components/Page'
+import { lineForService } from '../data/services'
+import { PageHead } from '../components/Page'
 import { Img } from '../components/Img'
 import { WaIcon } from '../components/Chrome'
 
@@ -16,7 +17,6 @@ export default function Offers() {
   return (
     <>
       <PageHead title={t(ui.nav.offers)} label={tx('Предложения', 'Ұсыныстар', 'Offers')} lead={tx('Без таймеров и выдуманных скидок. Условия каждого предложения указаны полностью.', 'Таймерсіз және ойдан шығарылған жеңілдіктерсіз. Әр ұсыныстың шарттары толық көрсетілген.', 'No countdowns or made-up discounts. Each offer’s terms are stated in full.')}>
-        <DemoNote>{tx('Шаблоны предложений. Размер скидки и сроки задаёт владелец в src/data/content.ts.', 'Ұсыныс үлгілері. Жеңілдік мөлшері мен мерзімін иесі src/data/content.ts ішінде белгілейді.', 'Offer templates. The owner sets the discount and dates in src/data/content.ts.')}</DemoNote>
       </PageHead>
       <section className="section !pt-10">
         <div className="wrap grid gap-6 md:grid-cols-2">
@@ -34,7 +34,7 @@ export default function Offers() {
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <Link to={`/booking?service=${o.service}`} className="btn btn-primary btn-sm">{t(ui.cta.bookShort)}</Link>
-                    <button type="button" className="btn btn-wa btn-sm" onClick={() => openWhatsApp(composeMessage(`${t(ui.wa.hello)} ${tx('Интересует предложение.', 'Ұсыныс қызықтырады.', 'I am interested in an offer.')}`, [[tx('Предложение', 'Ұсыныс', 'Offer'), t(o.title)], [tx('Услуга', 'Қызмет', 'Service'), s ? t(s.name) : '']]), 'offer')}>
+                    <button type="button" className="btn btn-wa btn-sm" onClick={() => openWhatsApp(composeMessage(`${t(ui.wa.hello)} ${tx('Интересует предложение.', 'Ұсыныс қызықтырады.', 'I am interested in an offer.')}`, [[tx('Предложение', 'Ұсыныс', 'Offer'), t(o.title)], [tx('Услуга', 'Қызмет', 'Service'), s ? t(s.name) : '']]), 'offer', lineForService(o.service))}>
                       <WaIcon size={15} /> {tx('Уточнить', 'Нақтылау', 'Ask')}
                     </button>
                   </div>
